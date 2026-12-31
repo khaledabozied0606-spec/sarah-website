@@ -29,8 +29,7 @@
   ];
   const replies = {
     chance: "مبسوط جدًا إنك حابة تدي الحكاية دي فرصة. ونخلي كل حاجة تيجي براحتها. ❤️",
-    know: "خدي وقتك خالص، مفيش أي استعجال. ❤️",
-    no: "شكرًا على صراحتك. مفيش أي زعل، واحترامي ليكي زي ما هو."
+    know: "وأنا كمان نفسي نتعرف على بعض أكتر، من غير أي استعجال. ❤️"
   };
   const intro = document.getElementById("intro");
   const story = document.getElementById("story");

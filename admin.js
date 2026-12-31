@@ -18,7 +18,7 @@
     if(!answered.length){container.textContent="لسه مفيش ردود مسجلة.";return;}
     answered.forEach(row=>{
       const div=document.createElement("div");div.className="response-row";
-      const label={chance:"أيوه، ندي نفسنا فرصة ❤️",know:"محتاجة وقت أفكر",no:"مش حابة"}[row.response];
+      const label={chance:"أيوه، ندي نفسنا فرصة ❤️",know:"حابة نتعرف على بعض أكتر ❤️"}[row.response];
       const right=document.createElement("div");right.textContent=label;
       const left=document.createElement("div");left.className="muted";left.textContent="وقت الرد: "+fmt(row.response_at);
       div.append(right,left);container.appendChild(div);
