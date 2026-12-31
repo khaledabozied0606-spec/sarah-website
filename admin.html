@@ -39,23 +39,20 @@
         </div>
         <div id="dashboard" class="hidden">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-            <p class="admin-sub" style="margin:0">ملخص الزيارات والردود المسجلة</p>
+            <p class="admin-sub" style="margin:0">الردود المسجلة</p>
             <button id="logoutButton" class="logout">تسجيل الخروج</button>
           </div>
           <div class="stats">
-            <div class="stat"><small>عدد الزيارات</small><strong id="visitCount">—</strong></div>
             <div class="stat"><small>عدد الردود</small><strong id="responseCount">—</strong></div>
           </div>
-          <p class="muted" id="latestVisit"></p>
           <h3 style="color:#702f45;margin:22px 0 8px">الردود</h3>
           <div id="responses" class="response-list"></div>
           <button id="refreshButton" class="primary-button admin-action">تحديث البيانات</button>
-          <p class="muted" style="line-height:1.8;margin-top:18px">ملاحظة: سجل الزيارة يعني أن صفحة الرسالة وصلت إلى مرحلة البدء بعد الضغط على «ابدئي الحكاية». لا يجمع الموقع عنوان IP أو بيانات تعريفية عن الجهاز.</p>
         </div>
       </section>
     </div>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
   <script src="config.js"></script><script src="admin.js"></script>
 </body>
 </html>

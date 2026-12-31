@@ -1,5 +1,5 @@
-// إعدادات Supabase: املأ القيم بعد إنشاء مشروعك من Supabase.
+// مفاتيح عامة للواجهة
 window.SARAH_CONFIG = {
-  supabaseUrl: "https://uiksjyakkddlmnwwzqna.supabase.co",
-  supabaseAnonKey: "sb_publishable_eWFcrq1FfXpPwlND3-U-ww_Y1bXHqr"
+  supabaseUrl: "https://axyusfclqhrymhisdyzl.supabase.co",
+  supabaseAnonKey: "sb_publishable_Xu0Ejeo20ZENavVcgOh5zw_2GjOgZI9"
 };

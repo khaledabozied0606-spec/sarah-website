@@ -28,8 +28,9 @@
     ]
   ];
   const replies = {
-    chance: "مش عارف أوصفلك أنا مبسوط قد إيه إنك حابة تدي الحكاية دي فرصة. أتمنى تكون بداية لحاجة جميلة بينا، ونخلي كل حاجة تيجي براحتها. ❤️",
-    know: "ده شيء يسعدني جدًا، وأنا كمان نفسي نتعرف على بعض أكتر، ونبدأ خطوة بسيطة من غير استعجال. ❤️"
+    chance: "مبسوط جدًا إنك حابة تدي الحكاية دي فرصة. ونخلي كل حاجة تيجي براحتها. ❤️",
+    know: "خدي وقتك خالص، مفيش أي استعجال. ❤️",
+    no: "شكرًا على صراحتك. مفيش أي زعل، واحترامي ليكي زي ما هو."
   };
   const intro = document.getElementById("intro");
   const story = document.getElementById("story");
@@ -44,7 +45,7 @@
   const nextButton = document.getElementById("nextButton");
   const storyCard = document.getElementById("storyCard");
   const musicButton = document.getElementById("musicButton");
-  let currentPage = 0, visitId = null, audioCtx = null, musicTimer = null, musicOn = false, selected = false;
+  let currentPage = 0, audioCtx = null, musicTimer = null, musicOn = false, selected = false;
 
   const configured = window.SARAH_CONFIG &&
     !window.SARAH_CONFIG.supabaseUrl.includes("PASTE_") &&
@@ -53,20 +54,12 @@
     ? window.supabase.createClient(window.SARAH_CONFIG.supabaseUrl, window.SARAH_CONFIG.supabaseAnonKey)
     : null;
 
-  async function registerVisit() {
-    if (!supabase) return;
-    try {
-      const { data, error } = await supabase.rpc("register_visit");
-      if (!error) visitId = data;
-      else console.warn("Visit tracking is not configured yet.", error.message);
-    } catch (e) { console.warn(e); }
-  }
   async function saveChoice(choice) {
-    if (!supabase || !visitId) return;
+    if (!supabase) return false;
     try {
-      const { error } = await supabase.rpc("submit_response", { p_visit_id: visitId, p_choice: choice });
-      if (error) console.warn("Response could not be saved.", error.message);
-    } catch (e) { console.warn(e); }
+      const { error } = await supabase.rpc("submit_response", { p_choice: choice });
+      return !error;
+    } catch (e) { return false; }
   }
 
   function openEnvelope() {
@@ -123,7 +116,6 @@
     startMusic();
     intro.classList.add("hidden");
     story.classList.remove("hidden");
-    await registerVisit();
     showPage(0, "forward");
   });
 
@@ -140,7 +132,7 @@
     nextButton.innerHTML = index === 4 ? 'السؤال الأخير <span>←</span>' : 'كمّلي <span>←</span>';
     if (index === 5) pageHeading.textContent = "سؤال ليكي ❤️";
     const content = pages[index].slice();
-    if (index === 5) content.unshift("تفتكري ممكن ندي الحكاية دي فرصة؟");
+    if (index === 5) content.unshift("تحبي ندّي نفسنا فرصة ونتعرف على بعض أكتر؟");
     content.forEach((line, i) => {
       const p = document.createElement("p");
       p.textContent = line;
@@ -166,9 +158,9 @@
       selected = true;
       const choice = button.dataset.choice;
       document.querySelectorAll(".choice-button").forEach(b => { b.disabled = true; b.style.opacity = b === button ? "1" : ".55"; });
-      await saveChoice(choice);
+      const saved = await saveChoice(choice);
       choices.classList.add("hidden");
-      afterChoice.textContent = replies[choice] + "\n\nأنا سعيد إني قدرت أقولك اللي جوايا، وأتمنى تكون رسالتي وصلتلك بنفس الصدق اللي اتكتبت بيه.\n\nخدي وقتك، وخلي كل حاجة تيجي براحتها. ❤️";
+      afterChoice.textContent = replies[choice] + (saved ? "" : "\n\nبس ردك ما اتبعتش. لو حابة، قوليهولي بنفسك.");
       afterChoice.classList.remove("hidden");
     });
   });
